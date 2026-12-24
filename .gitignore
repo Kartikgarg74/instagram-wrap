@@ -1,0 +1,17 @@
+# never commit an Instagram export
+your_instagram_activity/
+personal_information/
+ads_information/
+connections/
+logged_information/
+preferences/
+security_and_login_information/
+instagram-*/
+*.zip
+*.heic
+*.mp4
+*.ogg
+.DS_Store
+
+# wraps built by wrap.js hold real names
+my-wrap*

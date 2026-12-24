@@ -1,0 +1,25 @@
+// The full report: plain HTML so it can be read, searched and printed. Everything goes in through textContent.
+(root => {
+  const W = root.Wrapped, S = W.str, { day, dur, pct, num, ago, hour, MON } = W.fmt;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  function table(caption, heads, rows, bar) {
+    const box = el('section', 'box'); box.append(el('h2', '', caption)); if (!rows.length) { box.append(el('p', '', 'Nothing to show for this period.')); return box; }
+    const wrap = el('div', 'scroll'), t = el('table'), hr = el('tr'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', caption);
+    heads.forEach((h, i) => { const th = el('th', i ? 'n' : '', h); th.scope = 'col'; hr.append(th); }); const th = el('thead'); th.append(hr); t.append(th); const tb = el('tbody'), max = bar === undefined ? 1 : Math.max(1, ...rows.map(r => r[bar].v));
+    for (const r of rows) { const tr = el('tr'); r.forEach((v, i) => { const td = el(i ? 'td' : 'th', i ? 'n' : ''); if (!i) td.scope = 'row'; if (v && v.v !== undefined) { const b = el('span', 'bar'); b.style.width = 120 * v.v / max + 'px'; td.append(b, v.s); } else td.textContent = v; tr.append(td); }); tb.append(tr); }
+    t.append(tb); wrap.append(t); box.append(wrap); return box;
+  }
+  W.report = (host, s) => {
+    host.replaceChildren(); const add = (...a) => host.append(table(...a)), V = (v, f = num) => ({ v, s: f(v) }), chatRow = a => [a.name, V(a.score), num(a.texts[0] + a.texts[1]), num(a.reels[0] + a.reels[1]), pct(a.myShare), String(a.streak.days), ago(a.myMedian), ago(a.theirMedian)], CH = ['Chat', 'Score', 'Texts', 'Reels', 'You', 'Streak', 'You reply', 'They reply'];
+    host.append(el('h1', '', `${s.period.label}: full report`), el('p', 'lead', `${S.personas[s.persona.id][0]}. ${num(s.messages)} messages, ${num(s.likes)} likes, ${num(s.saves)} saves, ${dur(s.time.total)} ${s.time.source === 'typed' ? 'on Instagram' : '(estimated)'}.`));
+    add('Top chats', CH, s.top.map(chatRow), 1); add('Still in orbit', CH, s.orbit.slice(0, 50).map(chatRow), 1); add('Group chats', ['Group', 'Messages', 'Texts', 'Reels'], s.groups.map(g => [g.name, V(g.total), num(g.texts[0] + g.texts[1]), num(g.reels[0] + g.reels[1])]), 1);
+    add('Longest streaks', ['Chat', 'Days', 'From', 'To'], s.streaks.map(a => [a.name, V(a.days), day(a.from, true), day(a.to, true)]), 1);
+    add('Time by month', ['Month', 'Time'], s.time.months.filter(m => m.minutes).map(m => [MON[m.month], V(m.minutes, dur)]), 1); add('Time by week', ['Week starting', 'Time', ''], s.time.weeks.map(w => [day(w.start), V(w.minutes, dur), w === s.time.most ? 'Most used' : w === s.time.least ? 'Least used' : w.partial ? 'Part week' : '']), 1); add('Activity by hour', ['Hour', 'Actions'], s.time.hours.map((n, h) => [hour(h), V(n)]), 1);
+    for (const [k, l] of [['sent', 'Reels you shared'], ['received', 'Reels sent to you'], ['liked', 'Reels you liked'], ['saved', 'Reels you saved']]) { const L = s.types[k]; add(`${l} (${pct(L.labelled / Math.max(1, L.total))} of ${num(L.total)} sorted)`, ['Type', 'Reels', 'Of sorted'], L.counts.map(q => [S.types[q.id], V(q.n), pct(q.n / L.labelled)]), 1); }
+    add('Saved collections', ['Collection', 'All items', 'Saved this period', 'No date', 'Top types'], s.saved.collections.map(a => [a.name, V(a.all), num(a.inPeriod), num(a.undated), a.types.counts.slice(0, 3).map(q => `${S.types[q.id]} ${q.n}`).join(', ') || '-']), 1);
+    add('Creators', ['Account', 'Posts'], s.creators.map(q => ['@' + q.name, V(q.n)]), 1); add('Hashtags', ['Tag', 'Posts'], s.tags.map(q => ['#' + q.tag, V(q.n)]), 1); add('Words', ['Word', 'Times'], s.words.map(q => [q.word, V(q.n)]), 1); add('Emojis', ['Emoji', 'Times'], s.emojis.map(q => [q.emoji, V(q.n)]), 1);
+    const how = el('section', 'box'), ul = el('ul'); how.append(el('h2', '', 'How this was worked out'));
+    for (const l of ['Top chats: one-to-one only. A text scores 3 and a reel scores 1. Each side must have sent at least 20% of the texts and reels.', 'Still in orbit: chats outside the top list where both of you sent something.', 'Reactions, call notices and "sent an attachment" lines are not counted as texts.', 'Streak: days in a row when both of you sent something.', 'Reply time: the middle value of all replies within 24 hours. A new conversation starts after 6 quiet hours.', 'Time: your messages, likes, saves, comments and story likes are grouped into visits, with a gap of 5 minutes ending a visit. Silent scrolling is not in the export, so this is an estimate. If you typed a daily average, the total uses that and your activity sets the shape.', 'Reel types: matched by hashtags, caption words and emojis on this device. Some will be wrong, and reels without useful text stay unsorted.', 'Collections: Instagram does not date these, so dates come from the matching saved post where there is one.']) ul.append(el('li', '', l));
+    how.append(ul); host.append(how);
+  };
+})(typeof window === 'undefined' ? globalThis : window);
