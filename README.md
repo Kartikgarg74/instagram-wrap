@@ -53,4 +53,7 @@ If the ZIP will not open, unzip it and choose the folder. That also works for ve
 ## Credits
 Unofficial fan project inspired by *Project Hail Mary*, and by a reel from [@studiokilimeen](https://www.instagram.com/reel/DhU4sIFxETA/). All artwork here is original and drawn in code. Not affiliated with the film, its makers, or Instagram.
 
-MIT licence for the code.
+## Licence
+[MIT](LICENSE.md): use, change and share the code and the original drawings, as long as you keep the copyright notice. It comes with no warranty.
+
+This does not cover *Project Hail Mary*, its characters and names, or the Instagram name. Those belong to their owners, so check with them before any commercial use.
