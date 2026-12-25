@@ -27,20 +27,20 @@
     return best.days ? { days: best.days, from: (best.endDay - best.days + 1) * DAY, to: best.endDay * DAY } : { days: 0 }; // UTC midnights
   }
   function chatStats(c, msgs) {
-    const s = { id: c.id, name: c.name, people: c.people.length, texts: [0, 0], reels: [0, 0], total: 0, myReplies: [], theirReplies: [], starts: [0, 0] };
+    const s = { id: c.id, name: c.name, people: c.people.length, texts: [0, 0], reels: [0, 0], posts: [0, 0], total: 0, myReplies: [], theirReplies: [], starts: [0, 0] };
     const mine = new Set(), theirs = new Set(); let prev = null;
     for (const m of msgs) {
       if (m.kind === 'notice') continue;
       const i = m.mine ? 0 : 1; s.total++;
-      if (m.kind === 'text') s.texts[i]++; else if (m.kind === 'reel') s.reels[i]++;
+      if (m.kind === 'text') s.texts[i]++; else if (m.kind === 'reel') s.reels[i]++; else if (m.kind === 'post') s.posts[i]++;
       (m.mine ? mine : theirs).add(dayNo(m.t));
       const gap = prev ? m.t - prev.t : Infinity;
       if (gap > 6 * HOUR) s.starts[i]++;
       if (prev && prev.mine !== m.mine && gap <= DAY) (m.mine ? s.myReplies : s.theirReplies).push(gap);
       prev = m;
     }
-    const me = s.texts[0] + s.reels[0], all = me + s.texts[1] + s.reels[1];
-    s.score = 3 * (s.texts[0] + s.texts[1]) + s.reels[0] + s.reels[1];
+    const me = s.texts[0] + s.reels[0] + s.posts[0], all = me + s.texts[1] + s.reels[1] + s.posts[1];
+    s.score = all; // texts, reels and posts count 1 each
     s.myShare = all ? me / all : 0; s.twoWay = me > 0 && all > me; s.balanced = s.myShare >= .2 && s.myShare <= .8;
     s.streak = longestRun([...mine].filter(d => theirs.has(d)));
     s.myMedian = median(s.myReplies); s.theirMedian = median(s.theirReplies);

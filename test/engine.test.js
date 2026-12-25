@@ -60,12 +60,12 @@ test('integration: ingest to stats', async () => {
   const data = await world();
   eq.equal(data.me, 'Me'); eq.equal(data.chats.length, 5);
   const p = W.period.offer(...data.range).find(x => x.default), s = W.stats.compute(data, p);
-  // Asha: 12 texts = 36. Bo: 20 reels = 20. Cy is one-sided, Dee only reacted.
-  eq.deepEqual(s.top.map(c => [c.name, c.score]), [['Asha', 36], ['Bo', 20]]);
+  // Bo: 20 reels = 20. Asha: 12 texts = 12. Cy is one-sided, Dee only reacted.
+  eq.deepEqual(s.top.map(c => [c.name, c.score]), [['Bo', 20], ['Asha', 12]]);
   eq.deepEqual(s.orbit.map(c => c.name), ['Cy']);
   eq.deepEqual(s.groups.map(c => c.name), ['Trip']);
   eq.equal(s.streaks[0].name, 'Asha'); eq.equal(s.streaks[0].days, 5);
-  eq.equal(s.top[0].myMedian, 4 * M); eq.equal(s.top[0].myReplies.length, 5, 'the 2-day gap is not a reply');
+  eq.equal(s.top[1].myMedian, 4 * M); eq.equal(s.top[1].myReplies.length, 5, 'the 2-day gap is not a reply');
   eq.equal(s.replies.mineMedian, M, 'overall median pools every one-to-one chat');
   eq.deepEqual([s.reels.sent, s.reels.received], [10, 10]);
   eq.equal(s.types.sent.counts[0].id, 'fitness');
@@ -74,6 +74,15 @@ test('integration: ingest to stats', async () => {
   eq.deepEqual([f.name, f.inPeriod, f.undated], ['Food ideas', 1, 1]); eq.equal(s.saved.loose, 1);
   eq.equal(s.words[0].word, 'pizza'); eq.equal(s.emojis[0].emoji, '😂');
   eq.ok(W.persona.pick(s).evidence.length >= 3);
+});
+test('top chats: a text, reel and shared post score 1 each, and a post counts towards each side', async () => {
+  const t0 = at(2026, 2, 1, 9), post = c => ({ share: { link: `https://www.instagram.com/p/${c}/` } });
+  const data = await W.ingest.parse([me, chat('asha_1', ['Asha', 'Me'], [
+    msg('Asha', t0, 'hi'), msg('Asha', t0 + M, 'you there'), msg('Asha', t0 + 2 * M, null, reel('R1')), msg('Asha', t0 + 3 * M, null, post('P1')),
+    msg('Me', t0 + 4 * M, null, post('P2'))])]);
+  const s = W.stats.compute(data, W.period.offer(...data.range)[0]);
+  eq.deepEqual(s.top.map(c => [c.name, c.score, c.posts]), [['Asha', 5, [1, 1]]], 'my only item is a post, so it must make the chat balanced');
+  eq.equal(s.top[0].myShare, .2); eq.equal(s.reels.sent, 0, 'posts are not reels');
 });
 test('time: sessions, typed average rescales, partial weeks are not the quietest', async () => {
   const t = at(2026, 0, 5, 12);

@@ -36,7 +36,7 @@ If the ZIP will not open, unzip it and choose the folder. That also works for ve
 ## How it decides
 | | |
 |---|---|
-| Top chats | One-to-one. Text = 3 points, reel = 1. Each side must send at least 20%. |
+| Top chats | One-to-one. Texts, shared reels and shared posts = 1 point each. Each side must send at least 20%. |
 | Still in orbit | Everyone else where both of you sent texts or reels. |
 | Streak | Days in a row when you both sent something. |
 | Period | One wrap per calendar year. A short bit of December before a longer year (31 days or less) is ignored. |

@@ -39,7 +39,7 @@
       for (let i = 0; i < 9; i++) { const q = i / 9 * 6.283, r0 = 62 + 8 * Math.sin(t * 6), r1 = r0 + 34; D.line(c, [[546 + Math.cos(q) * r0, 1046 + Math.sin(q) * r0], [546 + Math.cos(q) * r1, 1046 + Math.sin(q) * r1]], { stroke: '#fff3c4', w: 10, soft: false }); }
       D.notes(c, 850, 760, .95, t);
       panel(c, 70, 1490, 940, 330);
-      [[num(a.texts[0] + a.texts[1]), 'texts'], [num(a.reels[0] + a.reels[1]), 'reels'], [String(a.streak.days), 'day streak']].forEach(([v, l], i) => { D.letter(c, v, 230 + i * 310, 1540, 76, { color: '#ffd36b', maxW: 235 }); text(c, l, 230 + i * 310, 1678, 38, { color: '#ffe9c2' }); });
+      [[num(a.texts[0] + a.texts[1]), 'texts'], [num(a.reels[0] + a.reels[1]), 'reels'], [num(a.posts[0] + a.posts[1]), 'posts'], [String(a.streak.days), 'day streak']].forEach(([v, l], i) => { D.letter(c, v, 190 + i * 233, 1540, 68, { color: '#ffd36b', maxW: 200 }); text(c, l, 190 + i * 233, 1678, 36, { color: '#ffe9c2' }); });
       const k = 860 * a.myShare; D.shape(c, [[110, 1722], [970, 1722], [970, 1750], [110, 1750]], { fill: '#5b3a22', stroke: null }); D.shape(c, [[110, 1722], [110 + k, 1722], [110 + k, 1750], [110, 1750]], { fill: '#ff7a4a', stroke: null });
       text(c, `You ${Math.round(a.myShare * 100)}%`, 110, 1796, 32, { align: 'left', color: '#ffb596' }); text(c, `Them ${100 - Math.round(a.myShare * 100)}%`, 970, 1796, 32, { align: 'right', color: '#e8cdb0' });
     },
