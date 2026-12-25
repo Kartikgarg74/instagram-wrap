@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+- Top chats now score 1 point per text, reel or shared post. Before, a text scored 3 and posts were not counted.
+- Shared posts show on the cards and in the report.
+
 ## 1.0.0
 - 22 hand-drawn story cards that move on by themselves, with pause, and 10 personality doodles.
 - Full report, save as image, demo, folder and ZIP import.
