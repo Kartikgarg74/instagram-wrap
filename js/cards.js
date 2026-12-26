@@ -49,7 +49,7 @@
       D.sticker(c, 540, 770, 820, 760, k => D.rocky(k, 0, 70, 1.38, 'cheer', { t }));
       D.at(c, 540, 540, 1, () => { D.shape(c, [[-150, -58], [150, -64], [158, 44], [34, 52], [4, 100], [-26, 52], [-156, 48]], { fill: '#fffaf0', w: 8 }); D.letter(c, 'Amaze!', 0, -40, 62, { color: '#e2513c', maxW: 270 }); }, .08 + Math.sin(t * 2) * .02);
       const top = L.counts.slice(0, 5), max = top.length ? top[0].n : 1, cols = ['#e2513c', '#2f8f83', '#7a4a9c', '#c9791b', '#3d6ea8'];
-      top.forEach((q, i) => { const y = 1222 + i * 108, w = 330 + 560 * q.n / max; D.shape(c, [[80, y], [80 + w, y + 3], [76 + w, y + 86], [84, y + 84]], { fill: cols[i], w: 7, seed: i + 2 }); text(c, S.types[q.id], 112, y + 58, 42, { align: 'left', weight: 800, maxW: w - 160 }); D.letter(c, num(q.n), 60 + w, y + 22, 42, { align: 'right' }); });
+      top.forEach((q, i) => { const y = 1222 + i * 108, w = 500 + 390 * q.n / max, n = num(q.n); D.shape(c, [[80, y], [80 + w, y + 3], [76 + w, y + 86], [84, y + 84]], { fill: cols[i], w: 7, seed: i + 2 }); text(c, S.types[q.id], 112, y + 58, 42, { align: 'left', weight: 800, maxW: w - D.letterWidth(n, 42) - 80 }); D.letter(c, n, 60 + w, y + 22, 42, { align: 'right' }); });
       text(c, `Rocky could sort ${Math.round(100 * L.labelled / Math.max(1, L.total))}% of them by hashtag and caption`, 540, 1826, 34, { color: '#5a2413', weight: 700 });
     },
   };
