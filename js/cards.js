@@ -20,7 +20,7 @@
       B[red ? 'petrova' : 'adrian'](c, t);
       const rim = red ? '#a8474f' : '#75824a', y = 1120 + Math.sin(t * .8) * 14, by = 1190 + Math.sin(t * .8 + 1.4) * 16;
       D.letter(c, s.period.label, 540, 120, 118, { color: '#fff', bold: .19 });
-      text(c, 'AN INSTAGRAM MISSION LOG', 540, 318, 34, { weight: 700, color: red ? '#ffc9cc' : '#e3f7a8' });
+      if (s.period.label.trim()) text(c, 'AN INSTAGRAM MISSION LOG', 540, 318, 34, { weight: 700, color: red ? '#ffc9cc' : '#e3f7a8' });
       D.tether(c, [395, y + 60], [430, 1600], t); D.tether(c, [715, by + 150], [650, 1600], t + 2);
       D.astronaut(c, 385, y, 1.25, { t, rim, rot: .12 });
       D.ball(c, 715, by, 165, t, () => D.rocky(c, 715, by + 12, .5, 'wave', { t }), { glass: 'rgba(225,250,240,.24)' });

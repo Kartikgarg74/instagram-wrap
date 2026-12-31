@@ -28,7 +28,7 @@
     <div id="ready" hidden>
       <label class="f" for="year">Which wrap?</label><select id="year"></select>
       <label class="f" for="hrs">Your phone's daily Instagram average (optional)</label>
-      <div class="row"><input id="hrs" type="number" min="0" max="23" placeholder="0"> hr <input id="mins" type="number" min="0" max="59" placeholder="0" aria-label="Minutes"> min</div>
+      <div class="row"><span class="unit"><input id="hrs" type="number" min="0" max="23" placeholder="0"> hr</span><span class="unit"><input id="mins" type="number" min="0" max="59" placeholder="0" aria-label="Minutes"> min</span></div>
       <p class="fine">Find it under Screen Time or Digital Wellbeing. Without it, time is estimated from your activity.</p>
       <div class="row"><button id="launch" class="go" type="button">Launch</button><button id="again" type="button">Choose another</button></div>
     </div>
@@ -39,6 +39,7 @@
   <div class="hold"><canvas id="stage" width="1080" height="1920" aria-hidden="true"></canvas></div>
   <div class="bar2">
     <button id="home" type="button">Start</button><button id="prev" type="button">Back</button><button id="play" type="button">Pause</button><span id="count"></span><button id="next" class="go" type="button">Next</button><button id="save" type="button">Save image</button><button id="full" type="button">Full report</button>
+    <p id="turn">Turn your phone upright for bigger cards.</p>
   </div>
   <p id="say" class="sr" aria-live="polite"></p>
 </main>

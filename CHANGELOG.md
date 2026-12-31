@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+- Phone held sideways: bigger card with the buttons beside it, and a hint to turn upright.
+- Report tables show a shadow where there are more columns to swipe to.
+- Bigger start box on large monitors, and "Back to the story" lines up with the report.
+- "hr" and "min" stay next to their boxes, and no faint text behind the start heading.
+
 ## 1.1.1
 - The start page says so when it did not load properly, instead of ignoring your ZIP.
 - Older browsers that cannot open ZIPs get a clear message.
