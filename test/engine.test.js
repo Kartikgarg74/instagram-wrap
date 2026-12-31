@@ -119,6 +119,13 @@ test('zip: reads stored and deflated entries, rejects rubbish', async () => {
   eq.deepEqual(got.map(x => x.path), Object.keys(files));
   eq.equal(await got[0].text(), files['a/x.json']); eq.equal(await got[1].text(), files['a/y.json']);
   await eq.rejects(W.ingest.unzip(new Blob(['not a zip'])), /BAD_ZIP/);
+  const real = globalThis.DecompressionStream; // older browsers lack it, or lack deflate-raw
+  try {
+    for (const old of [undefined, class { constructor() { throw new TypeError('Unsupported'); } }]) {
+      globalThis.DecompressionStream = old;
+      await eq.rejects(W.ingest.unzip(new Blob([...parts, dir, e])), /OLD_BROWSER/);
+    }
+  } finally { globalThis.DecompressionStream = real; }
 });
 
 // Regressions from the pre-release review

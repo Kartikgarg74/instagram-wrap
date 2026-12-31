@@ -61,4 +61,5 @@
   }
   // cover art behind the start screen
   D.boil = 0; const bg = $('bg').getContext('2d'); W.cards.cards.cover(bg, 1.3, { period: { label: ' ' } });
+  $('note').textContent = $('note').className = ''; // last line on purpose: the built-in "did not load" warning stays if anything above failed
 })();

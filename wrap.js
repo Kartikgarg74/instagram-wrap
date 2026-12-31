@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 for (const f of ['ingest', 'period', 'reeltypes', 'stats', 'persona']) require(path.join(__dirname, 'js', f + '.js'));
 const W = globalThis.Wrapped;
 const HELP = 'Usage: node wrap.js <export folder or .zip> [--year 2026] [--daily minutes]';
-const WHY = { NO_EXPORT: 'No Instagram JSON data found there.', HTML_EXPORT: 'This export is HTML. Request a new one in JSON format.', UNREADABLE: 'The export files could not be read. Unzip a fresh copy and pass the folder.', NO_ACTIVITY: 'No messages, likes or saves found.', BAD_ZIP: 'ZIP could not be read. Unzip it and pass the folder.', ZIP64: 'ZIP is too large. Unzip it and pass the folder.' };
+const WHY = { NO_EXPORT: 'No Instagram JSON data found there.', HTML_EXPORT: 'This export is HTML. Request a new one in JSON format.', UNREADABLE: 'The export files could not be read. Unzip a fresh copy and pass the folder.', NO_ACTIVITY: 'No messages, likes or saves found.', BAD_ZIP: 'ZIP could not be read. Unzip it and pass the folder.', ZIP64: 'ZIP is too large. Unzip it and pass the folder.', OLD_BROWSER: 'This Node is too old to open ZIP files. Use Node 22, or unzip it and pass the folder.' };
 const fail = m => { console.error(m); process.exit(1); };
 const args = process.argv.slice(2).flatMap(a => /^--\w+=/.test(a) ? a.split('=') : [a]);
 const flag = n => { const i = args.indexOf('--' + n); if (i < 0) return null; const v = Number(args[i + 1]); return v > 0 ? v : fail(`--${n} needs a number.\n${HELP}`); };
