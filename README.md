@@ -2,12 +2,17 @@
 
 Your Instagram year as a hand-drawn space mission: top chats, streaks, reel types, saved collections, time spent and a personality.
 
-It runs on your own computer. Nothing to install, no account, no login, no upload.
+**Open it here: https://kartikgarg74.github.io/instagram-wrap/**
+
+Your export is read on your own device. Nothing to install, no account, no login, no upload.
 
 ## Run it
+Open the link above, choose your Instagram export folder or ZIP, then Launch. Or press **See a demo** first. A laptop is best for big exports.
+
+To run it offline instead:
 1. Download this repo (Code, then Download ZIP) and unzip it.
 2. Open `index.html` in Chrome, Brave or Edge.
-3. Choose your Instagram export folder or ZIP, then Launch. Or press **See a demo** first.
+3. Keep the files together. `index.html` does not work on its own.
 
 Cards move on by themselves. Press **Pause** or hold a card to stop, and use the arrow keys, tap or swipe to move. **Save image** makes a 1080 x 1920 PNG.
 
@@ -45,7 +50,7 @@ If the ZIP will not open, unzip it and choose the folder. That also works for ve
 
 ## Limits
 - JSON exports only. Message notices such as "Liked a message" are recognised in English only.
-- Tested in Chromium. Safari, Firefox and phones are untested.
+- Tested in Chromium. ZIP import also works in Safari's engine on a Mac. Firefox and real phones are untested.
 
 ## Development
 `node --test` runs the tests (Node 22). No dependencies. Tests use made-up data only; never commit a real export.

@@ -23,6 +23,7 @@
       UNREADABLE: 'The export files could not be read. Unzip a fresh copy, then choose the folder.',
       BAD_ZIP: 'This ZIP could not be read. Unzip it first, then choose the folder.',
       ZIP64: 'This ZIP is too large to read directly. Unzip it first, then choose the folder.',
+      OLD_BROWSER: 'This browser is too old to open ZIP files. Update it, or unzip the export and choose the folder.',
       OTHER: 'Something went wrong while reading the export. Try the unzipped folder, or reload the page.',
     },
   };

@@ -106,8 +106,9 @@
 
   // Minimal ZIP reader: central directory, stored + deflate, no ZIP64 or encryption (choose the folder instead).
   const MAX_JSON = 400e6; // ponytail: per-file cap against zip bombs. raise it if a real chat file ever exceeds 400 MB.
+  const canInflate = () => { try { return !!new DecompressionStream('deflate-raw'); } catch { return false; } };
   async function unzip(blob) {
-    const bad = c => { throw new Error(c); };
+    const bad = c => { throw new Error(c); }, inflates = canInflate();
     const tailAt = Math.max(0, blob.size - 65557), tail = new DataView(await blob.slice(tailAt).arrayBuffer());
     let e = tail.byteLength - 22;
     while (e >= 0 && tail.getUint32(e, true) !== 0x06054b50) e--;
@@ -120,6 +121,7 @@
       const flags = dir.getUint16(p + 8, true), method = dir.getUint16(p + 10, true), csize = dir.getUint32(p + 20, true), usize = dir.getUint32(p + 24, true);
       const n = dir.getUint16(p + 28, true), skip = dir.getUint16(p + 30, true) + dir.getUint16(p + 32, true), at = dir.getUint32(p + 42, true);
       if (p + 46 + n > dir.byteLength) bad('BAD_ZIP');
+      if (method === 8 && !inflates) bad('OLD_BROWSER');
       const path = new TextDecoder().decode(new Uint8Array(dir.buffer, p + 46, n));
       out.push({ path, text: async () => {
         if (flags & 1 || (method !== 0 && method !== 8) || usize > MAX_JSON) bad('BAD_ZIP');
